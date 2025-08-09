@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southeast University - Cover Page Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/docx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container py-4">
+        <h1 class="text-center mb-4">Southeast University Cover Page Generator</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Cover Page Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="coverForm">
+                            <div class="mb-3">
+                                <label for="documentType" class="form-label">Document Type</label>
+                                <select class="form-select" id="documentType" required>
+                                    <option value="" selected disabled>Select type</option>
+                                    <option value="Assignment">Assignment</option>
+                                    <option value="Lab Report">Lab Report</option>
+                                </select>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="facultyInitial" class="form-label">Faculty Initial</label>
+                                    <input type="text" class="form-control" id="facultyInitial" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="facultyName" class="form-label">Faculty Name</label>
+                                    <input type="text" class="form-control" id="facultyName" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="courseCode" class="form-label">Course Code</label>
+                                    <input type="text" class="form-control" id="courseCode" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="courseTitle" class="form-label">Course Title</label>
+                                    <input type="text" class="form-control" id="courseTitle" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="program" class="form-label">Program</label>
+                                    <input type="text" class="form-control" id="program" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="semester" class="form-label">Semester</label>
+                                    <input type="text" class="form-control" id="semester" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="date" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="studentName" class="form-label">Student Name</label>
+                                    <input type="text" class="form-control" id="studentName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="studentId" class="form-label">Student ID</label>
+                                    <input type="text" class="form-control" id="studentId" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportTitle" class="form-label">Report/Assignment Title</label>
+                                <input type="text" class="form-control" id="reportTitle" required>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Template Selection</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="template-option" data-template="1">
+                                    <div class="template-preview template-1">
+                                        <div class="logo-preview logo-left"></div>
+                                    </div>
+                                    <p class="text-center mt-2">Layout 1</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="template-option" data-template="2">
+                                    <div class="template-preview template-2">
+                                        <div class="logo-preview logo-center"></div>
+                                    </div>
+                                    <p class="text-center mt-2">Layout 2</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="template-option" data-template="3">
+                                    <div class="template-preview template-3">
+                                        <div class="logo-preview logo-right"></div>
+                                    </div>
+                                    <p class="text-center mt-2">Layout 3</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mb-4">
+                    <button id="generatePdf" class="btn btn-success me-md-2">Download PDF</button>
+                    <button id="generateDocx" class="btn btn-primary me-md-2">Download DOCX</button>
+                    <button id="generatePng" class="btn btn-info">Download PNG</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Preview</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="previewContainer" class="d-flex justify-content-center">
+                            <div id="coverPagePreview" class="a4-page">
+                                <!-- Preview will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
